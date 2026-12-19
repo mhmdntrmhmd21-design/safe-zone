@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The safe zone</title>
+  <meta name="theme-color" content="#4f6d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="The safe zone" />
+  <link id="manifest-placeholder" rel="manifest" />
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-2: #edf2f5;
+      --text: #1e2a33;
+      --text-muted: #5c707e;
+      --primary: #4f6d7a;
+      --primary-hover: #3f5863;
+      --accent: #6c9a8b;
+      --danger: #d65a5a;
+      --border: #dce4e9;
+      --shadow: 0 4px 16px rgba(30, 42, 51, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #11181e;
+      --surface: #18222a;
+      --surface-2: #212e38;
+      --text: #e9eff4;
+      --text-muted: #93a7b6;
+      --primary: #6f9cb0;
+      --primary-hover: #83b0c4;
+      --accent: #7ab3a1;
+      --danger: #e27878;
+      --border: #283844;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 60px;
+    }
+
+    /* الشريط العلوي الثابت */
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .credit-bar {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .navbar {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 680px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* شاشة الدخول */
+    .auth-box {
+      max-width: 440px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .auth-box h2 {
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    .auth-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .avatar-preview {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin: 0 auto 12px;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .avatar-sm {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      background: var(--surface-2);
+    }
+
+    /* صندوق النشر */
+    .composer-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .composer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .media-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .media-preview {
+      margin-top: 10px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .media-preview img,
+    .media-preview video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-media {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    /* المنشورات */
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-author strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .post-author span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .post-text {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .post-media {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .post-stats {
+      display: flex;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .action-btn.liked {
+      color: var(--danger);
+    }
+
+    /* التعليقات */
+    .comments-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    .comment-bubble {
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      flex: 1;
+    }
+
+    .comment-bubble strong {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 36px 16px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <div class="credit-bar">صمم بواسطة Eng.Mo Antar</div>
+    <div class="navbar">
+      <div class="brand">
+        <div class="brand-icon">SZ</div>
+        <h1>The safe zone</h1>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="تبديل المظهر">🌓</button>
+        <button id="profileBtn" class="icon-btn hidden">حسابي</button>
+        <button id="logoutBtn" class="icon-btn hidden">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شاشة تسجيل الدخول / إنشاء حساب -->
+    <section id="authSection" class="card auth-box">
+      <img id="authAvatarPreview" class="avatar-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dce4e9'/%3E%3Ccircle cx='40' cy='30' r='14' fill='%238aa0ae'/%3E%3Cpath d='M16 68c4-14 14-20 24-20s20 6 24 20' fill='%238aa0ae'/%3E%3C/svg%3E" alt="صورة البروفايل" />
+      <h2>أهلاً بك في The safe zone</h2>
+      <p>مساحتنا الخاصة والآمنة للتواصل ومشاركة اللحظات.</p>
+
+      <div class="field">
+        <label>الاسم الذي سيظهر للجميع</label>
+        <input id="loginName" class="input" type="text" placeholder="مثال: محمد عنتر" />
+      </div>
+
+      <div class="field">
+        <label>كلمة مرور الحساب (لحفظ حسابك)</label>
+        <input id="loginPass" class="input" type="password" placeholder="••••••••" />
+      </div>
+
+      <div class="field">
+        <label>صورة البروفايل (اختياري)</label>
+        <input id="loginAvatar" class="input" type="file" accept="image/*" />
+      </div>
+
+      <button id="loginSubmitBtn" class="btn">دخول / إنشاء حساب</button>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <section id="appSection" class="hidden">
+      <!-- تعديل البروفايل (مخفي افتراضيًا) -->
+      <div id="profilePanel" class="card hidden">
+        <h3 style="margin-bottom: 12px;">تعديل حسابي</h3>
+        <div class="field">
+          <label>الاسم الجديد</label>
+          <input id="editNameInput" class="input" type="text" />
+        </div>
+        <div class="field">
+          <label>تغيير صورة البروفايل</label>
+          <input id="editAvatarInput" class="input" type="file" accept="image/*" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="saveProfileBtn" class="btn btn-sm">حفظ التعديلات</button>
+          <button id="cancelProfileBtn" class="btn btn-sm btn-secondary">إغلاق</button>
+        </div>
+      </div>
+
+      <!-- صندوق إنشاء منشور -->
+      <div class="card">
+        <div class="composer-head">
+          <img id="composerAvatar" class="avatar-sm" src="" alt="أنت" />
+          <textarea id="postText" rows="3" placeholder="شارك فكرة، موقف، صورة أو فيديو..."></textarea>
+        </div>
+
+        <div id="mediaPreviewBox" class="media-preview hidden"></div>
+
+        <div class="composer-actions">
+          <div style="display:flex; gap:8px;">
+            <label class="media-btn">
+              🖼️ صورة
+              <input id="imageInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="media-btn">
+              🎬 فيديو
+              <input id="videoInput" type="file" accept="video/*" class="hidden" />
+            </label>
+          </div>
+          <button id="publishBtn" class="btn btn-sm">نشر</button>
+        </div>
+      </div>
+
+      <!-- قائمة المنشورات -->
+      <div id="feedContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    // إعداد Manifest ديناميكي لدعم التثبيت على الشاشة الرئيسية (PWA)
+    const manifest = {
+      name: "The safe zone",
+      short_name: "Safe Zone",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f4f7f9",
+      theme_color: "#4f6d7a",
+      lang: "ar",
+      dir: "rtl"
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+    document.getElementById("manifest-placeholder").setAttribute("href", URL.createObjectURL(manifestBlob));
+
+    // الوضع المظلم / المضيء التلقائي واليدوي
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("sz_theme", theme);
+    }
+    const savedTheme = localStorage.getItem("sz_theme") || (prefersDark.matches ? "dark" : "light");
+    applyTheme(savedTheme);
+    document.getElementById("themeToggle").onclick = () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    };
+
+    // البيانات الافتراضية
+    const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dce4e9'/%3E%3Ccircle cx='40' cy='30' r='14' fill='%238aa0ae'/%3E%3Cpath d='M16 68c4-14 14-20 24-20s20 6 24 20' fill='%238aa0ae'/%3E%3C/svg%3E";
+    let users = JSON.parse(localStorage.getItem("sz_users") || "{}");
+    let posts = JSON.parse(localStorage.getItem("sz_posts") || "[]");
+    let currentUser = localStorage.getItem("sz_current_user") || null;
+
+    let selectedLoginAvatar = DEFAULT_AVATAR;
+    let draftMedia = null; // { type: 'image'|'video', data: base64/url }
+
+    function saveData() {
+      localStorage.setItem("sz_users", JSON.stringify(users));
+      localStorage.setItem("sz_posts", JSON.stringify(posts));
+      if (currentUser) localStorage.setItem("sz_current_user", currentUser);
+      else localStorage.removeItem("sz_current_user");
+    }
+
+    // قراءة صورة كـ Base64
+    function readFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => callback(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    // معاينة صورة البروفايل عند الدخول
+    document.getElementById("loginAvatar").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFile(file, (data) => {
+        selectedLoginAvatar = data;
+        document.getElementById("authAvatarPreview").src = data;
+      });
+    });
+
+    // تسجيل الدخول / إنشاء حساب
+    document.getElementById("loginSubmitBtn").onclick = () => {
+      const name = document.getElementById("loginName").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      if (!name || !pass) return alert("اكتب الاسم وكلمة المرور من فضلك.");
+
+      if (!users[name]) {
+        users[name] = { name, pass, avatar: selectedLoginAvatar };
+      } else if (users[name].pass !== pass) {
+        return alert("كلمة المرور غير صحيحة لهذا الاسم.");
+      }
+
+      currentUser = name;
+      saveData();
+      renderApp();
+    };
+
+    // تسجيل الخروج
+    document.getElementById("logoutBtn").onclick = () => {
+      currentUser = null;
+      saveData();
+      renderApp();
+    };
+
+    // تعديل البروفايل
+    document.getElementById("profileBtn").onclick = () => {
+      document.getElementById("editNameInput").value = users[currentUser].name;
+      document.getElementById("profilePanel").classList.toggle("hidden");
+    };
+    document.getElementById("cancelProfileBtn").onclick = () => {
+      document.getElementById("profilePanel").classList.add("hidden");
+    };
+    document.getElementById("saveProfileBtn").onclick = () => {
+      const newName = document.getElementById("editNameInput").value.trim();
+      const file = document.getElementById("editAvatarInput").files[0];
+      const finalize = (newAvatar) => {
+        const userObj = users[currentUser];
+        if (newAvatar) userObj.avatar = newAvatar;
+        if (newName && newName !== currentUser) {
+          if (users[newName]) return alert("هذا الاسم مستخدم بالفعل.");
+          delete users[currentUser];
+          userObj.name = newName;
+          users[newName] = userObj;
+          posts.forEach(p => { if (p.author === currentUser) p.author = newName; });
+          currentUser = newName;
+        }
+        saveData();
+        document.getElementById("profilePanel").classList.add("hidden");
+        renderApp();
+      };
+      if (file) readFile(file, finalize);
+      else finalize(null);
+    };
+
+    // اختيار صورة أو فيديو للمنشور
+    function showMediaPreview() {
+      const box = document.getElementById("mediaPreviewBox");
+      if (!draftMedia) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <button class="remove-media" onclick="clearMedia()">×</button>
+        ${draftMedia.type === "image"
+          ? `<img src="${draftMedia.data}" alt="معاينة" />`
+          : `<video src="${draftMedia.data}" controls></video>`}
+      `;
+    }
+    window.clearMedia = () => {
+      draftMedia = null;
+      document.getElementById("imageInput").value = "";
+      document.getElementById("videoInput").value = "";
+      showMediaPreview();
+    };
+
+    document.getElementById("imageInput").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFile(file, (data) => {
+        draftMedia = { type: "image", data };
+        showMediaPreview();
+      });
+    };
+    document.getElementById("videoInput").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFile(file, (data) => {
+        draftMedia = { type: "video", data };
+        showMediaPreview();
+      });
+    };
+
+    // نشر منشور جديد
+    document.getElementById("publishBtn").onclick = () => {
+      const text = document.getElementById("postText").value.trim();
+      if (!text && !draftMedia) return alert("اكتب نصًا أو أضف صورة/فيديو أولاً.");
+
+      posts.unshift({
+        id: Date.now().toString(),
+        author: currentUser,
+        text,
+        media: draftMedia,
+        likes: [],
+        comments: [],
+        time: new Date().toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" })
+      });
+
+      document.getElementById("postText").value = "";
+      clearMedia();
+      saveData();
+      renderFeed();
+    };
+
+    // تفاعل وإعجاب وحذف وتعليق
+    window.toggleLike = (id) => {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      const idx = post.likes.indexOf(currentUser);
+      if (idx === -1) post.likes.push(currentUser);
+      else post.likes.splice(idx, 1);
+      saveData();
+      renderFeed();
+    };
+
+    window.deletePost = (id) => {
+      if (!confirm("هل تريد حذف هذا المنشور؟")) return;
+      posts = posts.filter(p => p.id !== id);
+      saveData();
+      renderFeed();
+    };
+
+    window.addComment = (e, id) => {
+      e.preventDefault();
+      const input = document.getElementById("comment-input-" + id);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = posts.find(p => p.id === id);
+      post.comments.push({ author: currentUser, text });
+      saveData();
+      renderFeed();
+    };
+
+    function renderFeed() {
+      const container = document.getElementById("feedContainer");
+      if (!posts.length) {
+        container.innerHTML = `<div class="card empty-state">لا توجد منشورات بعد.. كن أول من يشارك في <strong>The safe zone</strong>!</div>`;
+        return;
+      }
+
+      container.innerHTML = posts.map(p => {
+        const authorObj = users[p.author] || { name: p.author, avatar: DEFAULT_AVATAR };
+        const isLiked = p.likes.includes(currentUser);
+        const mediaHtml = p.media
+          ? (p.media.type === "image"
+            ? `<img class="post-media" src="${p.media.data}" alt="صورة منشور" />`
+            : `<video class="post-media" src="${p.media.data}" controls></video>`)
+          : "";
+
+        const commentsHtml = p.comments.map(c => {
+          const cUser = users[c.author] || { name: c.author, avatar: DEFAULT_AVATAR };
+          return `
+            <div class="comment-item">
+              <img class="avatar-sm" style="width:30px;height:30px;" src="${cUser.avatar}" alt="${cUser.name}" />
+              <div class="comment-bubble">
+                <strong>${cUser.name}</strong>
+                <span>${c.text}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="card">
+            <div class="post-header">
+              <div class="post-author">
+                <img class="avatar-sm" src="${authorObj.avatar}" alt="${authorObj.name}" />
+                <div>
+                  <strong>${authorObj.name}</strong>
+                  <span>${p.time}</span>
+                </div>
+              </div>
+              ${p.author === currentUser
+                ? `<button class="icon-btn" onclick="deletePost('${p.id}')" title="حذف">🗑️</button>`
+                : ""}
+            </div>
+            ${p.text ? `<div class="post-text">${p.text}</div>` : ""}
+            ${mediaHtml}
+            <div class="post-stats">
+              <button class="action-btn ${isLiked ? "liked" : ""}" onclick="toggleLike('${p.id}')">
+                ${isLiked ? "❤️" : "🤍"} إعجاب (${p.likes.length})
+              </button>
+              <button class="action-btn" onclick="document.getElementById('comment-input-${p.id}').focus()">
+                💬 تعليق (${p.comments.length})
+              </button>
+            </div>
+            <div class="comments-section">
+              ${commentsHtml}
+              <form class="comment-form" onsubmit="addComment(event, '${p.id}')">
+                <input id="comment-input-${p.id}" class="input" type="text" placeholder="اكتب تعليقًا..." />
+                <button class="btn btn-sm" type="submit">إرسال</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderApp() {
+      const isLogged = currentUser && users[currentUser];
+      document.getElementById("authSection").classList.toggle("hidden", isLogged);
+      document.getElementById("appSection").classList.toggle("hidden", !isLogged);
+      document.getElementById("profileBtn").classList.toggle("hidden", !isLogged);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isLogged);
+
+      if (isLogged) {
+        document.getElementById("composerAvatar").src = users[currentUser].avatar;
+        renderFeed();
+      }
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
