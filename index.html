@@ -5,227 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The safe zone</title>
   <meta name="theme-color" content="#4f6d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="The safe zone" />
   <style>
     :root {
-      --bg: #f4f7f9; --surface: #ffffff; --surface-2: #edf2f5;
-      --text: #1e2a33; --text-muted: #5c707e; --primary: #4f6d7a;
-      --primary-hover: #3f5863; --danger: #c94a4a; --border: #dce5ea;
-      --radius: 16px; --shadow: 0 8px 24px rgba(30, 42, 51, 0.06);
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-2: #edf2f5;
+      --text: #1e2a33;
+      --text-muted: #5c707e;
+      --primary: #4f6d7a;
+      --primary-hover: #3f5863;
+      --accent: #6c9a8b;
+      --danger: #c94a4a;
+      --border: #dce5ea;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(30, 42, 51, 0.06);
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
-    header, .card, .post { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin-bottom: 18px; }
-    .brand h1 { margin: 0; font-size: 1.25rem; color: var(--primary); }
-    .brand p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
-    .card { padding: 18px 20px; margin-bottom: 16px; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header, .card, .post {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
     .hidden { display: none !important; }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    input, textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-family: inherit; background: var(--surface-2); color: var(--text); outline: none; }
-    textarea { min-height: 105px; resize: vertical; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    button { border: none; border-radius: 12px; padding: 11px 16px; font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: transparent; color: var(--danger); padding: 6px 10px; font-size: 0.82rem; }
-    .status { margin-top: 10px; font-size: 0.88rem; color: var(--danger); min-height: 20px; }
-    .user-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .badge { background: #e9f2ef; color: #2c5e4f; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; }
-    .post { padding: 16px 18px; margin-bottom: 12px; }
-    .post-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.83rem; color: var(--text-muted); }
-    .post-body { margin: 0; white-space: pre-wrap; line-height: 1.65; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>The safe zone</h1>
-        <p>مساحة مشتركة فورية عبر Firebase</p>
-      </div>
-      <div id="syncBadge" class="badge hidden">متصل لحظيًا</div>
-    </header>
 
-    <section id="authCard" class="card">
-      <h2 style="margin: 0 0 12px; font-size: 1.1rem;">تسجيل الدخول أو إنشاء حساب</h2>
-      <div style="margin-bottom: 12px;">
-        <label for="emailInput">البريد الإلكتروني</label>
-        <input id="emailInput" type="email" placeholder="name@example.com" autocomplete="email" />
-      </div>
-      <div>
-        <label for="passwordInput">كلمة المرور (6 أحرف فأكثر)</label>
-        <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
-      </div>
-      <div class="row">
-        <button id="loginBtn" class="btn-primary" type="button">تسجيل الدخول</button>
-        <button id="signupBtn" class="btn-secondary" type="button">إنشاء حساب جديد</button>
-      </div>
-      <div id="authStatus" class="status"></div>
-    </section>
-
-    <section id="appSection" class="hidden">
-      <div class="card user-bar">
-        <div>
-          <div style="font-size: 0.82rem; color: var(--text-muted);">مسجل الدخول باسم</div>
-          <strong id="userEmail"></strong>
-        </div>
-        <button id="logoutBtn" class="btn-secondary" type="button">تسجيل الخروج</button>
-      </div>
-
-      <div class="card">
-        <label for="postInput">اكتب رسالة أو منشورًا مشتركًا</label>
-        <textarea id="postInput" placeholder="اكتب هنا ليظهر فورًا في الحسابات المتصلة..."></textarea>
-        <div class="row">
-          <button id="publishBtn" class="btn-primary" type="button">نشر</button>
-        </div>
-        <div id="postStatus" class="status"></div>
-      </div>
-
-      <div id="postsList"></div>
-    </section>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, deleteDoc, doc,
-      query, orderBy, onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      authDomain: "the-safe-zone-20932.firebaseapp.com",
-      projectId: "the-safe-zone-20932",
-      storageBucket: "the-safe-zone-20932.firebasestorage.app",
-      messagingSenderId: "REPLACE_WITH_SENDER_ID",
-      appId: "REPLACE_WITH_APP_ID",
-      apiKey: "REPLACE_WITH_API_KEY"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const emailInput = document.getElementById("emailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const loginBtn = document.getElementById("loginBtn");
-    const signupBtn = document.getElementById("signupBtn");
-    const authStatus = document.getElementById("authStatus");
-    const authCard = document.getElementById("authCard");
-    const appSection = document.getElementById("appSection");
-    const userEmail = document.getElementById("userEmail");
-    const syncBadge = document.getElementById("syncBadge");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const postInput = document.getElementById("postInput");
-    const publishBtn = document.getElementById("publishBtn");
-    const postStatus = document.getElementById("postStatus");
-    const postsList = document.getElementById("postsList");
-
-    let unsubscribePosts = null;
-
-    function getCredentials() {
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-      if (!email || !password) {
-        authStatus.textContent = "أدخل البريد الإلكتروني وكلمة المرور أولًا.";
-        return null;
-      }
-      return { email, password };
-    }
-
-    signupBtn.addEventListener("click", async () => {
-      authStatus.textContent = "جاري إنشاء الحساب...";
-      const creds = getCredentials();
-      if (!creds) return;
-      try {
-        await createUserWithEmailAndPassword(auth, creds.email, creds.password);
-        authStatus.textContent = "";
-      } catch (err) {
-        authStatus.textContent = `${err.code}: ${err.message}`;
-      }
-    });
-
-    loginBtn.addEventListener("click", async () => {
-      authStatus.textContent = "جاري تسجيل الدخول...";
-      const creds = getCredentials();
-      if (!creds) return;
-      try {
-        await signInWithEmailAndPassword(auth, creds.email, creds.password);
-        authStatus.textContent = "";
-      } catch (err) {
-        authStatus.textContent = `${err.code}: ${err.message}`;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    publishBtn.addEventListener("click", async () => {
-      const text = postInput.value.trim();
-      if (!text || !auth.currentUser) return;
-      postStatus.textContent = "جاري النشر...";
-      try {
-        await addDoc(collection(db, "posts"), {
-          text,
-          authorEmail: auth.currentUser.email,
-          authorUid: auth.currentUser.uid,
-          createdAt: serverTimestamp()
-        });
-        postInput.value = "";
-        postStatus.textContent = "";
-      } catch (err) {
-        postStatus.textContent = `${err.code}: ${err.message}`;
-      }
-    });
-
-    function subscribePosts() {
-      if (unsubscribePosts) unsubscribePosts();
-      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-      unsubscribePosts = onSnapshot(q, (snap) => {
-        postsList.innerHTML = "";
-        snap.forEach((docSnap) => {
-          const data = docSnap.data();
-          const el = document.createElement("article");
-          el.className = "post";
-          const canDelete = auth.currentUser && data.authorUid === auth.currentUser.uid;
-          el.innerHTML = `
-            <div class="post-head">
-              <span>${data.authorEmail || "مستخدم"}</span>
-              ${canDelete ? `<button class="btn-danger" data-id="${docSnap.id}">حذف</button>` : ""}
-            </div>
-            <p class="post-body"></p>
-          `;
-          el.querySelector(".post-body").textContent = data.text || "";
-          const delBtn = el.querySelector(".btn-danger");
-          if (delBtn) {
-            delBtn.addEventListener("click", () => deleteDoc(doc(db, "posts", delBtn.dataset.id)));
-          }
-          postsList.appendChild(el);
-        });
-      });
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        authCard.classList.add("hidden");
-        appSection.classList.remove("hidden");
-        syncBadge.classList.remove("hidden");
-        userEmail.textContent = user.email;
-        subscribePosts();
-      } else {
-        if (unsubscribePosts) unsubscribePosts();
-        postsList.innerHTML = "";
-        authCard.classList.remove("hidden");
-        appSection.classList.add("hidden");
-        syncBadge.classList.add("hidden");
-      }
-    });
-  </script>
-</body>
-</html>
+    label {
+      display: block;
+      font-size:
